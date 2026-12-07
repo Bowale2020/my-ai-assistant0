@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA AI - Your Intelligent Assistant</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#fff;color:#252525}
+.app{display:flex;height:100vh}
+.sidebar{width:260px;background:#f5f5f2;padding:20px;display:flex;flex-direction:column}
+.logo{font-size:25px;font-weight:bold;margin-bottom:30px}
+.logo span{color:#a36b42}
+.new{padding:13px;border:1px solid #ddd;border-radius:9px;background:white;text-align:left;cursor:pointer;font-size:15px}
+.history{margin-top:30px;color:#777;font-size:13px}
+.history div{padding:12px 5px;color:#444}
+.bottom{margin-top:auto;font-size:13px;color:#777}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:65px;border-bottom:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:0 25px}
+.model{font-size:15px;font-weight:bold}
+.content{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:40px 20px}
+.welcome{text-align:center;margin:auto 0}
+.welcome h1{font-size:34px;font-weight:500}
+.welcome p{color:#888}
+.messages{width:100%;max-width:750px}
+.message{padding:15px;margin:12px 0;line-height:1.6;white-space:pre-wrap}
+.user{background:#f2f1ed;border-radius:15px;margin-left:auto;max-width:85%}
+.assistant{max-width:90%}
+.composer{width:100%;max-width:750px;margin-top:auto;padding:15px;border:1px solid #ddd;border-radius:16px;box-shadow:0 3px 15px #0000000b}
+textarea{width:100%;border:0;outline:0;resize:none;font-size:16px;min-height:55px;font-family:inherit}
+.actions{display:flex;justify-content:space-between;align-items:center}
+.actions span{color:#999;font-size:12px}
+.send{background:#252525;color:white;border:0;border-radius:9px;padding:10px 17px;cursor:pointer}
+@media(max-width:650px){
+.sidebar{width:75px;padding:12px 8px}
+.logo{font-size:18px;text-align:center}
+.new{font-size:0;text-align:center}
+.new:after{content:"+";font-size:20px}
+.history{display:none}
+.bottom{font-size:10px;text-align:center}
+.welcome h1{font-size:27px}
+.top{padding:0 15px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo">NOVA<span>AI</span></div>
+<button class="new" onclick="newChat()">+ New chat</button>
+<div class="history">RECENT CHATS</div>
+<div class="bottom">Your personal AI assistant</div>
+</aside>
+<main class="main">
+<header class="top">
+<div class="model">NOVA AI <span style="color:#999">Beta</span></div>
+<div>☰</div>
+</header>
+<section class="content" id="content">
+<div class="welcome" id="welcome">
+<h1>What can I help you with?</h1>
+<p>Ask questions, explore ideas, and create something amazing.</p>
+</div>
+<div class="messages" id="messages"></div>
+<div class="composer">
+<textarea id="prompt" placeholder="Message NOVA AI..." rows="2"></textarea>
+<div class="actions">
+<span>AI assistant · Preview version</span>
+<button class="send" onclick="sendMessage()">Send ↑</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<script>
+function sendMessage(){
+const input=document.getElementById('prompt');
+const text=input.value.trim();
+if(!text)return;
+document.getElementById('welcome').style.display='none';
+const messages=document.getElementById('messages');
+const user=document.createElement('div');
+user.className='message user';
+user.textContent=text;
+messages.appendChild(user);
+const reply=document.createElement('div');
+reply.className='message assistant';
+reply.textContent='Welcome to NOVA AI! Your chat interface is working. In our next development stage, we will connect a real AI model so I can answer your questions.';
+messages.appendChild(reply);
+input.value='';
+document.getElementById('content').scrollTop=document.getElementById('content').scrollHeight;
+}
+function newChat(){
+document.getElementById('messages').innerHTML='';
+document.getElementById('welcome').style.display='block';
+}
+document.getElementById('prompt').addEventListener('keydown',function(e){
+if(e.key==='Enter'&&!e.shiftKey){
+e.preventDefault();
+sendMessage();
+}
+});
+</script>
+</body>
+</html>
